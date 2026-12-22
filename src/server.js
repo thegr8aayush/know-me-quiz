@@ -86,17 +86,26 @@ function createApp(options = {}) {
   return { app, db, adminPath, adminApiBase };
 }
 
+// Create the Express application for Vercel and local use
+const { app, adminPath } = createApp();
+
+// Start the local server when running with npm start
 if (require.main === module) {
-  // Stop immediately if a required secret is missing
   getAdminPassword();
   getSessionSecret();
 
   const port = Number(process.env.PORT) || 3000;
-  const { app, adminPath } = createApp();
+
   app.listen(port, '0.0.0.0', () => {
     console.log(`How Well Do You Know Me? Quiz running at http://localhost:${port}`);
     console.log(`Secret admin URL path: ${adminPath}`);
   });
 }
 
-module.exports = { createApp, DEFAULT_ADMIN_PATH, normalizeAdminPath };
+// Export the Express app for Vercel
+module.exports = app;
+
+// Preserve helper exports
+module.exports.createApp = createApp;
+module.exports.DEFAULT_ADMIN_PATH = DEFAULT_ADMIN_PATH;
+module.exports.normalizeAdminPath = normalizeAdminPath;
