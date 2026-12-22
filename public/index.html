@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Well Do You Know Me?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a href="/" class="brand" data-link="/">
+        <span class="brand-dot" aria-hidden="true">?</span>
+        <span class="brand-text" id="nav-brand-text">Know Me Quiz</span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="/leaderboard" class="nav-link" data-link="/leaderboard">Leaderboard</a>
+      </nav>
+    </header>
+
+    <main id="app" class="main-content" aria-live="polite">
+      <div class="card loading-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading quiz...</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>No account needed · Nickname only · Fair server-side scoring</span>
+    </footer>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

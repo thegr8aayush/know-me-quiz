@@ -1,0 +1,17 @@
+{
+  "name": "know-me-quiz",
+  "version": "1.0.0",
+  "description": "How Well Do You Know Me? Quiz Website",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
